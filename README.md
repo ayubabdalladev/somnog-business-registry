@@ -91,10 +91,4 @@ This system was submitted to the **Somnog8 Challenge** and earned **2nd place** 
 
 ---
 
-## 📷 Screenshots (Add later)
-You can add UI screenshots here once you upload them.
-
----
-
-## 📂 Project Structure (Simplified)
 
