@@ -55,13 +55,7 @@ type VerifyOtpResponse = {
   message?: string
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL
-
-const ensureApiBase = () => {
-  if (!API_BASE) {
-    throw new Error("NEXT_PUBLIC_API_URL is not configured")
-  }
-}
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api"
 
 const jsonHeaders = (headers?: HeadersInit): HeadersInit => ({
   Accept: "application/json",
@@ -82,12 +76,20 @@ export const apiFetch = async <TResponse>(
   path: string,
   init: RequestInit = {},
 ): Promise<TResponse> => {
-  ensureApiBase()
+  const headers = { ...jsonHeaders(init.headers) } as Record<string, string>
+
+  // Auto attach token if in browser
+  if (typeof window !== "undefined") {
+    const token = localStorage.getItem("accessToken") || localStorage.getItem("token")
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`
+    }
+  }
 
   try {
     const response = await fetch(`${API_BASE}${path}`, {
       ...init,
-      headers: jsonHeaders(init.headers),
+      headers,
     })
 
     if (!response.ok) {

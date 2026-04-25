@@ -1,9 +1,4 @@
-/**
- * Business Owner API Client
- * All business owner endpoints with proper auth headers using Axios
- */
-
-import axiosInstance from './axios-instance';
+import { apiFetch } from './api-client';
 
 // ==================== TYPES ====================
 
@@ -107,8 +102,7 @@ export const getDashboardOverview = async () => {
  * GET /business/user
  */
 export const getUserBusiness = async (): Promise<Business> => {
-  const response = await axiosInstance.get<Business>('/business/user');
-  return response.data;
+  return apiFetch<Business>('/business/user');
 };
 
 /**
@@ -116,8 +110,10 @@ export const getUserBusiness = async (): Promise<Business> => {
  * POST /business/user
  */
 export const createUserBusiness = async (data: CreateBusinessDto) => {
-  const response = await axiosInstance.post<{ success: boolean; data: Business; message?: string }>('/business/user', data);
-  return response.data;
+  return apiFetch<{ success: boolean; data: Business; message?: string }>('/business/user', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
 };
 
 /**
@@ -125,8 +121,10 @@ export const createUserBusiness = async (data: CreateBusinessDto) => {
  * PATCH /business/:id
  */
 export const updateUserBusiness = async (id: string, data: UpdateBusinessDto) => {
-  const response = await axiosInstance.patch<{ success: boolean; data: Business; message?: string }>(`/business/${id}`, data);
-  return response.data;
+  return apiFetch<{ success: boolean; data: Business; message?: string }>(`/business/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
 };
 
 /**
@@ -134,8 +132,7 @@ export const updateUserBusiness = async (id: string, data: UpdateBusinessDto) =>
  * GET /application/user
  */
 export const getUserApplication = async (): Promise<ApplicationResponse> => {
-  const response = await axiosInstance.get<ApplicationResponse>('/application/user');
-  return response.data;
+  return apiFetch<ApplicationResponse>('/application/user');
 };
 
 /**
@@ -143,7 +140,7 @@ export const getUserApplication = async (): Promise<ApplicationResponse> => {
  * POST /application/user
  */
 export const createUserApplication = async () => {
-  const response = await axiosInstance.post<{ success: boolean; data: Application; message?: string }>('/application/user');
-  return response.data;
+  return apiFetch<{ success: boolean; data: Application; message?: string }>('/application/user', {
+    method: 'POST',
+  });
 };
-
